@@ -1,4 +1,4 @@
-# Enhance Super Admin Dashboard UI
+# Super Admin Dashboard
 
 This project is a super admin dashboard built with React, TypeScript, and Vite. It provides a user-friendly interface to manage users, credits, and view analytics.
 
