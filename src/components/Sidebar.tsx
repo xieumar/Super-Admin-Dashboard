@@ -41,7 +41,7 @@ export function Sidebar({ currentPage = 'dashboard', onNavigate }: SidebarProps)
     >
       {/* Logo */}
       <div className="px-6 py-5 border-b border-white/10">
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-3 ">
           <div className="size-8 rounded-lg bg-[#7141F8] flex items-center justify-center flex-shrink-0">
             <Shield className="size-5 text-white" />
           </div>

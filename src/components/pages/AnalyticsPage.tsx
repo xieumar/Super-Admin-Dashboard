@@ -74,9 +74,9 @@ const activityData = [
 ];
 
 const deviceData = [
-  { name: 'Desktop', value: 4840, color: 'hsl(var(--chart-1))' },
-  { name: 'Mobile', value: 6420, color: 'hsl(var(--chart-2))' },
-  { name: 'Tablet', value: 1198, color: 'hsl(var(--chart-3))' },
+  { name: 'Desktop', value: 4840, color: 'var(--chart-1)' },
+  { name: 'Mobile', value: 6420, color: 'var(--chart-2)' },
+  { name: 'Tablet', value: 1198, color: 'var(--chart-3)' },
 ];
 
 export function AnalyticsPage({ onNavigate }: AnalyticsPageProps) {
@@ -236,12 +236,12 @@ export function AnalyticsPage({ onNavigate }: AnalyticsPageProps) {
                       <AreaChart data={userGrowthData}>
                         <defs>
                           <linearGradient id="colorUsers" x1="0" y1="0" x2="0" y2="1">
-                            <stop offset="5%" stopColor="hsl(var(--chart-2))" stopOpacity={0.3}/>
-                            <stop offset="95%" stopColor="hsl(var(--chart-2))" stopOpacity={0}/>
+                            <stop offset="5%" stopColor="var(--chart-2)" stopOpacity={0.3}/>
+                            <stop offset="95%" stopColor="var(--chart-2)" stopOpacity={0}/>
                           </linearGradient>
                           <linearGradient id="colorActive" x1="0" y1="0" x2="0" y2="1">
-                            <stop offset="5%" stopColor="hsl(var(--chart-4))" stopOpacity={0.3}/>
-                            <stop offset="95%" stopColor="hsl(var(--chart-4))" stopOpacity={0}/>
+                            <stop offset="5%" stopColor="var(--chart-4)" stopOpacity={0.3}/>
+                            <stop offset="95%" stopColor="var(--chart-4)" stopOpacity={0}/>
                           </linearGradient>
                         </defs>
                         <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" opacity={0.3} />
@@ -265,7 +265,7 @@ export function AnalyticsPage({ onNavigate }: AnalyticsPageProps) {
                         <Area 
                           type="monotone" 
                           dataKey="users" 
-                          stroke="hsl(var(--chart-2))" 
+                          stroke="var(--chart-2)" 
                           strokeWidth={2}
                           fillOpacity={1}
                           fill="url(#colorUsers)" 
@@ -273,8 +273,7 @@ export function AnalyticsPage({ onNavigate }: AnalyticsPageProps) {
                         />
                         <Area 
                           type="monotone" 
-                          dataKey="activeUsers" 
-                          stroke="hsl(var(--chart-4))" 
+                          stroke="var(--chart-4)" 
                           strokeWidth={2}
                           fillOpacity={1}
                           fill="url(#colorActive)" 
@@ -321,7 +320,7 @@ export function AnalyticsPage({ onNavigate }: AnalyticsPageProps) {
                           dataKey="revenue" 
                           stroke="hsl(var(--chart-4))" 
                           strokeWidth={3}
-                          dot={{ fill: 'hsl(var(--chart-4))', r: 5 }}
+                          dot={{ fill: 'var(--chart-4)', r: 5 }}
                           activeDot={{ r: 7 }}
                           name="Revenue"
                         />
@@ -363,12 +362,11 @@ export function AnalyticsPage({ onNavigate }: AnalyticsPageProps) {
                             borderRadius: '8px',
                           }}
                         />
-                        <Bar 
-                          dataKey="sessions" 
-                          fill="hsl(var(--chart-1))" 
-                          radius={[8, 8, 0, 0]}
-                          name="Sessions"
-                        />
+                        <Bar dataKey="sessions" radius={[8, 8, 0, 0]} name="Sessions">
+                        {activityData.map((entry, index) => (
+                          <Cell key={`cell-${index}`} fill={`var(--chart-${(index % 5) + 1})`} />
+                        ))}
+                      </Bar>
                       </BarChart>
                     </ResponsiveContainer>
                   </div>
